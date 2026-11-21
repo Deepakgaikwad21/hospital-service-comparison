@@ -25,7 +25,12 @@ const apiLimiter = rateLimit({
 });
 
 app.use(express.json({ limit: "10kb" }));
-app.use(helmet());
+app.use(helmet({
+    // Helmet 8 removed the deprecated X-XSS-Protection (`xssFilter`) and
+    // X-Download-Options (`ieNoOpen`) middleware, so keep those headers off.
+    xXssProtection: false,
+    xDownloadOptions: false
+}));
 app.use(cors());
 app.use("/api", apiLimiter);
 
